@@ -45,12 +45,14 @@ On 14 December 2026, the user supplied [Netlify Developer settings](https://app.
 
 A subsequent user-supplied screenshot confirmed production branch `main`, branch deploys set to **Deploy only the production branch**, Deploy Previews set to **Any pull request against your production branch / branch deploy branches**, and untrusted deploys set to **Require approval**. This configuration supports testing the setup through a pull request targeting `main` without enabling branch deploys or changing production settings. Terminal Git access was subsequently verified by a successful `git fetch origin`.
 
+## First preview test completed
+
+The setup commits were pushed successfully to `codex/project-workflow`. The GitHub integration rejected pull request creation with `Resource not accessible by integration`; the installed GitHub CLI successfully created [draft pull request #1](https://github.com/a9wills/curwengroupopportunities/pull/1). Netlify reported `SUCCESS` for the preview of commit `fe196ac`. The [Whitstable Road preview](https://deploy-preview-1--curwengroup.netlify.app/properties/whitstableRoad) was opened in the browser and its cover appearance checked. No existing brochure content was changed, and no merge or production release was performed. This verifies the branch-to-draft-PR-to-preview path; it is not a full regression test of every brochure.
+
 ## Still unverified
 
 - The user supplied Netlify's summary showing deployment from the old repository URL and `main@85b77a5`. This is four commits behind the initial checkout, but the live Whitstable Road page loads even though its file was added after that commit. The pasted summary therefore does not establish the current deployed revision. Confirm the current dashboard metadata before diagnosing the apparent difference.
 - Effective publish path and current production deployment revision. The dashboard URL and raw build settings have now been supplied; the linked repository and production branch are supported by the user's supplied information, rather than an independent settings inspection.
-- A successful Deploy Preview and the actual resulting preview URL. Preview configuration is now confirmed by the supplied screenshot.
-- Terminal push authentication. The original sandboxed `gh auth status` warning was inconclusive; a later network-enabled `git fetch origin` succeeded, and the feature branch push is the remaining write-access test.
 - Complete regression coverage of existing brochures and published PDFs.
 
 No existing brochure HTML, production assets, PDF outputs, GitHub settings or Netlify settings were changed during the initial workflow setup.
