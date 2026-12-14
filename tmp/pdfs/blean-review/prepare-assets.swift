@@ -24,6 +24,6 @@ try crop("brief-2.png", "site-context.png", CGRect(x: 76, y: 280, width: 1120, h
 try crop("brief-2.png", "aerial-context-1.png", CGRect(x: 76, y: 1056, width: 364, height: 226))
 try crop("brief-2.png", "aerial-context-2.png", CGRect(x: 454, y: 1056, width: 364, height: 226))
 try crop("brief-2.png", "street-context.png", CGRect(x: 832, y: 1068, width: 364, height: 213))
-try crop("plans-full.png", "existing-ground-floor.png", CGRect(x: 840, y: 35, width: 1305, height: 2300))
+try crop("plans-full.png", "existing-ground-floor.png", CGRect(x: 170, y: 35, width: 1975, height: 2300))
 try crop("plans-full.png", "existing-first-floor.png", CGRect(x: 2250, y: 35, width: 1120, height: 2300))
 print("Prepared 8 brochure assets")
