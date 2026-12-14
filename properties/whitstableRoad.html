@@ -21,7 +21,8 @@
     .skip-link { position:fixed; top:-100px; left:16px; z-index:100; background:white; padding:14px; }
     .skip-link:focus { top:12px; }
     .topbar { position:sticky; top:0; z-index:20; height:72px; padding:0 4%; display:flex; align-items:center; justify-content:space-between; gap:24px; background:rgba(250,249,246,.97); border-bottom:1px solid var(--line); backdrop-filter:blur(12px); }
-    .brand { font-size:16px; font-weight:750; letter-spacing:.17em; text-decoration:none; white-space:nowrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:750; letter-spacing:.17em; text-decoration:none; white-space:nowrap; }
+    .brand-icon { width:40px; height:48px; object-fit:cover; flex-shrink:0; }
     .brand small { color:var(--muted); font-size:9px; letter-spacing:.18em; border-left:1px solid var(--line); margin-left:20px; padding-left:20px; font-weight:500; }
     .nav-links { display:flex; align-items:center; gap:24px; }
     .nav-links a { text-decoration:none; text-transform:uppercase; font-size:9px; font-weight:700; letter-spacing:.13em; }
@@ -51,9 +52,6 @@
     .cover { min-height:calc(100svh - 72px); min-height:max(850px,calc(100svh - 72px)); padding-top:34px; overflow:hidden; }
     .cover-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 40%; }
     .cover .page-inner { z-index:1; }
-    .cover .page-top { border-color:rgba(10,29,55,.3); margin-bottom:0; color:var(--navy); }
-    .cover .draft-tag { border-color:rgba(10,29,55,.45); }
-    .draft-tag { padding:7px 10px; border:1px solid rgba(255,255,255,.55); font-size:9px; letter-spacing:.15em; text-transform:uppercase; }
     .cover-content { position:relative; isolation:isolate; margin-top:auto; padding-top:72px; }
     .cover-content::before { content:""; position:absolute; z-index:-1; top:0; bottom:-30px; left:calc((100% - 100vw)/2); right:calc((100% - 100vw)/2); background:linear-gradient(180deg,transparent 0%,rgba(10,29,55,.88) 14%,rgba(10,29,55,.96) 65%,#0a1d37 100%); pointer-events:none; }
     .cover-copy { max-width:830px; }
@@ -61,9 +59,10 @@
     .cover .address { font-size:11px; letter-spacing:.15em; line-height:1.7; text-transform:uppercase; margin-bottom:20px; color:#e1e5ea; }
     .cover .lead { font-size:19px; font-weight:300; line-height:1.6; color:#d6dee7; max-width:650px; }
     .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:32px; }
-    .metric { border:1px solid rgba(255,255,255,.25); padding:20px 23px; background:rgba(10,29,55,.38); }
-    .metric strong { display:block; font-size:31px; font-weight:300; letter-spacing:-.025em; }
-    .metric span { display:block; font-size:9px; line-height:1.55; letter-spacing:.12em; text-transform:uppercase; color:#c4ccd6; margin-top:7px; }
+    .metric { border:1px solid var(--gold); border-top:3px solid var(--gold); padding:21px 23px; background:var(--gold); color:#fff; }
+    .metric strong { display:flex; align-items:baseline; flex-wrap:wrap; gap:7px; font-size:36px; font-weight:300; line-height:1.1; letter-spacing:-.035em; }
+    .metric strong small { font-size:.56em; font-weight:400; letter-spacing:-.015em; white-space:nowrap; }
+    .metric span { display:block; font-size:9px; line-height:1.55; letter-spacing:.1em; text-transform:uppercase; color:inherit; margin-top:11px; }
     .cover .page-foot { margin-top:34px; }
     .two-col { display:grid; grid-template-columns:1.08fr 1fr; gap:44px; align-items:start; }
     .facts { width:100%; border-collapse:collapse; font-size:13px; }
@@ -113,10 +112,7 @@
     .navy .placeholder-label { color:#cfb38b; }
     #location { scroll-margin-top:72px; }
     .context-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px; margin-top:8px; }
-    .context-gallery figure:last-child { grid-column:1/-1; }
     .context-gallery img { width:100%; height:auto; object-fit:contain; }
-    .context-gallery figure:last-child .zoom-image { max-width:900px; margin:0 auto; }
-    .context-gallery figure:last-child figcaption { max-width:900px; margin:0 auto; }
     .contact-main { padding:22px 0 38px; max-width:780px; }
     .contact-main h2 { font-size:clamp(46px,6vw,76px); margin-bottom:25px; }
     .contact-card { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:30px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
@@ -133,8 +129,9 @@
     .viewer-close { border:1px solid var(--line); background:white; padding:9px 16px; font-size:12px; }
     .viewer-image { width:auto; height:auto; max-height:78vh; max-width:86vw; margin:auto; object-fit:contain; }
     @media (min-width:1600px) { .brochure-page { padding-left:calc((100vw - 1100px)/2); padding-right:calc((100vw - 1100px)/2); } }
+    @media (max-width:1200px) { .brand small { display:none; } }
     @media (max-width:1000px) {
-      .brand small { display:none; }
+      .brand > span { display:none; }
       .nav-links { gap:15px; }
       .two-col { gap:26px; }
     }
@@ -142,6 +139,9 @@
       html { scroll-padding-top:64px; }
       .topbar { height:64px; padding:0 22px; }
       .brand { font-size:14px; }
+      .brand > span { display:block; }
+      .brand small { display:none; }
+      .brand-icon { width:34px; height:42px; }
       .menu-toggle { display:block; }
       .nav-links { display:none; position:absolute; top:64px; left:0; right:0; flex-direction:column; align-items:stretch; gap:0; background:var(--paper); padding:15px 22px 22px; border-bottom:1px solid var(--line); }
       .nav-links.is-open { display:flex; }
@@ -160,8 +160,8 @@
       .cover .lead { font-size:16px; }
       .cover .address { font-size:9px; letter-spacing:.09em; }
       .metrics { gap:8px; margin-top:27px; }
-      .metric { padding:15px 10px; }
-      .metric strong { font-size:23px; }
+      .metric { padding:16px 9px; }
+      .metric strong { font-size:clamp(20px,5.9vw,25px); gap:4px; }
       .metric span { font-size:8px; letter-spacing:.06em; }
       .page-foot { font-size:8px; letter-spacing:.04em; margin-top:27px; }
       .page-foot .footer-email { display:none; }
@@ -179,7 +179,6 @@
       .grounds-photo img { height:255px; }
       #location { scroll-margin-top:64px; }
       .context-gallery { gap:24px; grid-template-columns:1fr; }
-      .context-gallery figure:last-child { grid-column:auto; }
       .contact-main h2 { font-size:45px; }
       .contact-card { align-items:start; flex-direction:column; gap:22px; }
       .contact-email { font-size:16px; }
@@ -205,16 +204,14 @@
       .note { font-size:7pt; line-height:1.6; }
       .page-foot { margin-top:auto; padding-top:4mm; font-size:6.5pt; flex-shrink:0; }
       .cover { padding-top:12mm; }
-      .cover .page-top { margin-bottom:0; }
       .cover-content { padding-top:14mm; }
       .cover-content::before { left:-17mm; right:-17mm; bottom:-11mm; }
       .cover h1 { font-size:40pt; margin:5mm 0 6mm; }
       .cover .address { font-size:8pt; margin-bottom:5mm; }
       .cover .lead { font-size:12pt; line-height:1.6; max-width:160mm; }
-      .draft-tag { font-size:6.5pt; }
       .metrics { margin-top:8mm; gap:4mm; }
-      .metric { padding:5mm; }
-      .metric strong { font-size:21pt; }
+      .metric { padding:5mm; border-top-width:1mm; }
+      .metric strong { font-size:24pt; }
       .metric span { font-size:6.5pt; margin-top:2mm; }
       .cover .page-foot { margin-top:8mm; }
       .two-col { gap:9mm; }
@@ -259,7 +256,6 @@
       .placeholder-row .placeholder { min-height:49mm; padding:5mm; }
       .context-gallery { gap:6mm; margin-top:2mm; }
       .context-gallery img { height:54mm; }
-      .context-gallery figure:last-child img { height:95mm; }
       .context-gallery figcaption { font-size:7pt; }
       .contact-main { padding:3mm 0 8mm; }
       .contact-main h2 { font-size:39pt; margin-bottom:7mm; }
@@ -276,7 +272,7 @@
 <body>
   <a class="skip-link" href="#summary">Skip to the brochure</a>
   <nav class="topbar" aria-label="Brochure navigation">
-    <a class="brand" href="#hero">CURWEN GROUP<small>MONTE BRE, BLEAN</small></a>
+    <a class="brand" href="#hero" aria-label="Curwen Group - back to the cover"><img class="brand-icon" src="../favicon/curwenfavicon.png" width="40" height="48" alt=""><span>CURWEN GROUP<small>MONTE BRE, BLEAN</small></span></a>
     <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <div class="nav-links" id="nav-links">
       <a href="#summary">Opportunity</a>
@@ -293,7 +289,6 @@
     <section class="brochure-page cover navy" id="hero" aria-labelledby="cover-title">
       <img class="cover-photo" src="../images/whitstableRoad/driveway.jpg" alt="Monte Bre, a white two-storey detached building, viewed from its driveway" fetchpriority="high">
       <div class="page-inner">
-        <header class="page-top"><span class="wordmark">Curwen Group</span><span class="draft-tag">Draft brochure</span></header>
         <div class="cover-content">
         <div class="cover-copy">
           <p class="eyebrow">Specialist Supported Housing Opportunity</p>
@@ -301,9 +296,9 @@
           <p class="address">Blean, Canterbury, Kent</p>
           <p class="lead">A detached former convent with potential for a small scheme of self-contained one-bedroom homes for specialist supported housing.</p>
           <div class="metrics">
-            <div class="metric"><strong>438 m&sup2;</strong><span>Approximate<br>existing area</span></div>
-            <div class="metric"><strong>45 m&sup2;+</strong><span>Target per<br>one-bedroom flat</span></div>
-            <div class="metric"><strong>Two storeys</strong><span>Detached<br>former convent</span></div>
+            <div class="metric"><strong>438 <small>m&sup2;</small></strong><span>Approximate<br>existing area</span></div>
+            <div class="metric"><strong>45 <small>m&sup2;+</small></strong><span>Target per<br>one-bedroom flat</span></div>
+            <div class="metric"><strong>2 <small>storeys</small></strong><span>Detached<br>former convent</span></div>
           </div>
         </div>
         <footer class="page-foot"><span>Monte Bre, Blean</span><span class="footer-email">steve@curwengroup.co.uk</span><span class="page-number">01 / 09</span></footer>
@@ -398,11 +393,10 @@
         <header class="page-top"><span class="wordmark">Curwen Group</span><span class="page-category">The site and its setting</span></header>
         <p class="eyebrow">05 / Blean, Canterbury</p>
         <h2 id="context-title">Views of the local setting.</h2>
-        <p class="body-copy intro">Aerial and street-level views from the supplied brief.</p>
+        <p class="body-copy intro">Aerial views from the supplied brief.</p>
         <div class="context-gallery">
           <figure><button class="zoom-image" data-viewer="Aerial context of Monte Bre and the surrounding streets" aria-label="Enlarge the first aerial context image"><img src="../images/whitstableRoad/aerial-context-1.jpg" alt="Aerial context of Monte Bre and surrounding streets"></button><figcaption>Aerial context / Google Maps</figcaption></figure>
           <figure><button class="zoom-image" data-viewer="Alternative aerial view of the local setting" aria-label="Enlarge the second aerial context image"><img src="../images/whitstableRoad/aerial-context-2.jpg" alt="Alternative aerial view of the local setting"></button><figcaption>Aerial context / Google Maps</figcaption></figure>
-          <figure><button class="zoom-image" data-viewer="Street-level view of Monte Bre" aria-label="Enlarge the street-level context image"><img src="../images/whitstableRoad/street-context.jpg" alt="Street-level context of the existing building"></button><figcaption>Street-level context / Google Maps</figcaption></figure>
         </div>
         <footer class="page-foot"><span>Monte Bre / Site and setting</span><span class="page-number">07 / 09</span></footer>
       </div>
