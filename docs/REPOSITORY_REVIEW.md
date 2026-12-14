@@ -39,12 +39,18 @@ The live lowercase Bassetts Manor URL worked when checked. Its tracked filename 
 
 Removing a large file in a new commit does not erase its older versions from Git history. History rewriting, Git LFS migration, mass renaming and repository replacement are outside this initial setup and need their own migration plan.
 
+## Deployment settings supplied after the initial review
+
+On 14 December 2026, the user supplied [Netlify Developer settings](https://app.netlify.com/projects/curwengroup/configuration/developer-settings) showing base directory `/`, no build command, no explicit publish directory, no runtime or package directory, default functions directory `netlify/functions`, active builds, public deploy logs and all production deployment methods allowed. The repository remains linked using its old redirecting URL. No Netlify settings were changed. These are user-supplied settings rather than an independent dashboard inspection; the effective publish path should be confirmed from a successful deploy log before reorganising files.
+
+A subsequent user-supplied screenshot confirmed production branch `main`, branch deploys set to **Deploy only the production branch**, Deploy Previews set to **Any pull request against your production branch / branch deploy branches**, and untrusted deploys set to **Require approval**. This configuration supports testing the setup through a pull request targeting `main` without enabling branch deploys or changing production settings. Terminal Git access was subsequently verified by a successful `git fetch origin`.
+
 ## Still unverified
 
 - The user supplied Netlify's summary showing deployment from the old repository URL and `main@85b77a5`. This is four commits behind the initial checkout, but the live Whitstable Road page loads even though its file was added after that commit. The pasted summary therefore does not establish the current deployed revision. Confirm the current dashboard metadata before diagnosing the apparent difference.
-- Netlify project/dashboard URL, build command, publish directory and current deployment revision. The linked repository and production branch are supported by the user's supplied summary, rather than an independent settings inspection.
-- Deploy Preview availability for this site and the actual resulting preview URL.
-- Terminal push authentication: the sandboxed `gh auth status` attempt could not reach GitHub, so its token warning was inconclusive. The GitHub connector itself worked.
+- Effective publish path and current production deployment revision. The dashboard URL and raw build settings have now been supplied; the linked repository and production branch are supported by the user's supplied information, rather than an independent settings inspection.
+- A successful Deploy Preview and the actual resulting preview URL. Preview configuration is now confirmed by the supplied screenshot.
+- Terminal push authentication. The original sandboxed `gh auth status` warning was inconclusive; a later network-enabled `git fetch origin` succeeded, and the feature branch push is the remaining write-access test.
 - Complete regression coverage of existing brochures and published PDFs.
 
 No existing brochure HTML, production assets, PDF outputs, GitHub settings or Netlify settings were changed during the initial workflow setup.

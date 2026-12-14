@@ -87,11 +87,33 @@ Only re-export an existing brochure when the task calls for it. Inspect every ex
 - Preserve originals. Give concept outputs distinct filenames such as `cgi-front-proposed-v01.png`, and label their published use as illustrative. Use supplied technical plans for measured layouts.
 - Give each property its own task/chat in this Codex project when useful. The shared files, this guide and `AGENTS.md` provide continuity between tasks.
 
-## Deployment setup still to verify
+## Deployment configuration
 
-Before changing deployment configuration, record the current Netlify project URL, linked GitHub repository, production branch, build command, publish directory, Deploy Preview setting and last successful deploy. The user supplied a Netlify summary showing the old repository address and production on `main` at `85b77a5`. That commit is four commits behind the initial checkout, but the live Whitstable Road page already loads; establish the current deployment metadata before diagnosing a deployment problem. The build command, publish directory and Deploy Preview setting have not yet been independently verified.
+The user supplied these values from [Netlify's Developer settings](https://app.netlify.com/projects/curwengroup/configuration/developer-settings) on 14 December 2026:
 
-The local checkout still uses the old remote name `curwengrouplewesopp`; GitHub resolves it to [a9wills/curwengroupopportunities](https://github.com/a9wills/curwengroupopportunities). Both names returned the same repository ID during the initial review. The GitHub connector can access the repository; terminal push authentication is a separate check.
+| Setting | Reported value |
+| --- | --- |
+| Repository | `github.com/a9wills/curwengrouplewesopp` (redirects to the renamed repository below) |
+| Production branch | `main` (from the earlier deploy summary) |
+| Branch deploys | Deploy only the production branch |
+| Deploy Previews | Any pull request against the production branch / branch deploy branches |
+| Untrusted deploys | Require approval |
+| Base directory | `/` |
+| Build command | Not set |
+| Publish directory | Not set |
+| Runtime / package directory | Not set |
+| Functions directory | `netlify/functions` |
+| Build status | Active |
+| Deploy log visibility | Public |
+| Production deployment methods | All deployment methods allowed |
+
+These settings are consistent with the existing static HTML site. Preserve them during workflow setup. A blank publish-directory field is not an explicit configured path; verify the effective publish directory in a successful deployment log before reorganising published files. `npm run dev` is the local preview server, not a Netlify build command.
+
+The user confirmed the branch and preview settings in a screenshot of **Developer settings > Continuous deployment > Branches and deploy contexts**. Pushing a feature branch alone does not create a branch deploy with this configuration; opening a pull request targeting `main` is the route to a Deploy Preview. Verify the actual successful preview before sharing it as ready. No Netlify settings need changing for this first test.
+
+Also establish the latest production deployment revision before production cleanup. The earlier summary showed `main@85b77a5`, four commits behind the initial checkout, but the live Whitstable Road page already loads; the pasted revision alone does not establish a deployment problem.
+
+The local checkout still uses the old remote name `curwengrouplewesopp`; GitHub resolves it to [a9wills/curwengroupopportunities](https://github.com/a9wills/curwengroupopportunities). Both names returned the same repository ID during the initial review. The GitHub connector can access the repository, and terminal Git access was checked with a successful `git fetch origin` during setup.
 
 Consider a rule requiring pull requests for `main`, with force pushes and deletion blocked. For a solo workflow, avoid requiring an approval from another person unless that reviewer exists. Configure required checks only after they are running successfully. See [GitHub protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
 

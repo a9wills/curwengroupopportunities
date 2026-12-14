@@ -1,5 +1,9 @@
 # Property brochure completion
 
+## Communication preference
+
+For replies or questions involving technical topics, give the technical version first, followed by a clearly labelled plain-English version for a beginner. Explain unfamiliar terms, what the action means and why it matters, so the user can learn while working. Keep both versions concise and make any requested next action clear in the beginner version.
+
 ## Design reference
 
 When creating property brochures, read [BROCHURE_TEMPLATE.md](BROCHURE_TEMPLATE.md) for the approved Monte Bre layout, typography, colours, placeholders and export settings. Use it as the project design reference unless the user requests a different style.
