@@ -45,6 +45,10 @@ try {
 
   await page.emulateMedia({ media: 'print' });
 
+  const hasOwnPrintLayout = await page.evaluate(
+    () => document.documentElement.dataset.pdfLayout === 'paged',
+  );
+
   await page.evaluate(async () => {
     const authScreen = document.getElementById('auth-screen');
     const mainContent = document.getElementById('main-content');
@@ -76,7 +80,7 @@ try {
     );
   });
 
-  if (!isPoster) {
+  if (!isPoster && !hasOwnPrintLayout) {
     await page.addStyleTag({
       content: `
       @media print {
@@ -163,8 +167,8 @@ try {
     path: outputPath,
     ...(isPoster ? {} : { format: 'A4' }),
     printBackground: true,
-    preferCSSPageSize: isPoster,
-    margin: isPoster
+    preferCSSPageSize: isPoster || hasOwnPrintLayout,
+    margin: isPoster || hasOwnPrintLayout
       ? { top: '0', right: '0', bottom: '0', left: '0' }
       : {
           top: '12mm',
