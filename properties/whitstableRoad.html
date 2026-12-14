@@ -112,10 +112,7 @@
     .navy .placeholder-label { color:#cfb38b; }
     #location { scroll-margin-top:72px; }
     .context-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px; margin-top:8px; }
-    .context-gallery figure:last-child { grid-column:1/-1; }
     .context-gallery img { width:100%; height:auto; object-fit:contain; }
-    .context-gallery figure:last-child .zoom-image { max-width:900px; margin:0 auto; }
-    .context-gallery figure:last-child figcaption { max-width:900px; margin:0 auto; }
     .contact-main { padding:22px 0 38px; max-width:780px; }
     .contact-main h2 { font-size:clamp(46px,6vw,76px); margin-bottom:25px; }
     .contact-card { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:30px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
@@ -182,7 +179,6 @@
       .grounds-photo img { height:255px; }
       #location { scroll-margin-top:64px; }
       .context-gallery { gap:24px; grid-template-columns:1fr; }
-      .context-gallery figure:last-child { grid-column:auto; }
       .contact-main h2 { font-size:45px; }
       .contact-card { align-items:start; flex-direction:column; gap:22px; }
       .contact-email { font-size:16px; }
@@ -260,7 +256,6 @@
       .placeholder-row .placeholder { min-height:49mm; padding:5mm; }
       .context-gallery { gap:6mm; margin-top:2mm; }
       .context-gallery img { height:54mm; }
-      .context-gallery figure:last-child img { height:95mm; }
       .context-gallery figcaption { font-size:7pt; }
       .contact-main { padding:3mm 0 8mm; }
       .contact-main h2 { font-size:39pt; margin-bottom:7mm; }
@@ -402,7 +397,6 @@
         <div class="context-gallery">
           <figure><button class="zoom-image" data-viewer="Aerial context of Monte Bre and the surrounding streets" aria-label="Enlarge the first aerial context image"><img src="../images/whitstableRoad/aerial-context-1.jpg" alt="Aerial context of Monte Bre and surrounding streets"></button><figcaption>Aerial context / Google Maps</figcaption></figure>
           <figure><button class="zoom-image" data-viewer="Alternative aerial view of the local setting" aria-label="Enlarge the second aerial context image"><img src="../images/whitstableRoad/aerial-context-2.jpg" alt="Alternative aerial view of the local setting"></button><figcaption>Aerial context / Google Maps</figcaption></figure>
-          <figure><button class="zoom-image" data-viewer="Street-level view of Monte Bre" aria-label="Enlarge the street-level context image"><img src="../images/whitstableRoad/street-context.jpg" alt="Street-level context of the existing building"></button><figcaption>Street-level context / Google Maps</figcaption></figure>
         </div>
         <footer class="page-foot"><span>Monte Bre / Site and setting</span><span class="page-number">07 / 09</span></footer>
       </div>
